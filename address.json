@@ -1,0 +1,41 @@
+[
+    {
+        "user": "6a3a7bf0aef9c2c97f85dd59",
+        "firstName": "Gaurab",
+        "secondName": "Singha Roy",
+        "address1": "H.No. 35",
+        "address2": "Shree Sai Layout, Kanakapura Road, Basavangudi",
+        "city": "Bangalore",
+        "state": "Karnataka",
+        "country": "India",
+        "pin": "560004",
+        "phone": "9192939495",
+        "isDefault": true
+    },
+    {
+        "user": "6a3a7bf0aef9c2c97f85dd59",
+        "firstName": "Jayesh",
+        "secondName": "Mathur",
+        "address1": "224, Hotel Centrum",
+        "address2": "Delhi Road, Colony",
+        "city": "Roorkee",
+        "state": "Uttarakhand",
+        "country": "India",
+        "pin": "247667",
+        "phone": "7172737475",
+        "isDefault": false
+    },
+    {
+        "user": "6a3a7bf0aef9c2c97f85dd59",
+        "firstName": "Sushmita",
+        "secondName": "Krishnan",
+        "address1": "H.No. 09",
+        "address2": "Green Gardens Layout, Manipa Country Road, Singasandra",
+        "city": "Bangalore",
+        "state": "Karnataka",
+        "country": "India",
+        "pin": "560068",
+        "phone": "8182838485",
+        "isDefault": false
+    }
+]
