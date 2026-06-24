@@ -348,7 +348,7 @@ async function deleteAddressById(addressId) {
 }
 
 //API route to delete address by Id
-app.delete("api/address/:addressId", async(req, res)=> {
+app.delete("/api/address/:addressId", async(req, res)=> {
     try{
         const deleteAddress = await deleteAddressById(req.params.addressId)
         res.status(200).json({message: "Address deleted successfully"})
