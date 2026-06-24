@@ -340,8 +340,8 @@ app.post("/api/address/", async(req, res)=> {
 //function to delete address by Id
 async function deleteAddressById(addressId) {
     try{
-        const deleteAddress = await Address.findByIdAndDelete(addressId)
-        return deleteAddress
+        const addressToDelete = await Address.findByIdAndDelete(addressId)
+        return addressToDelete
     }catch(error) {
         console.log("Error deleting address", error)
     }
