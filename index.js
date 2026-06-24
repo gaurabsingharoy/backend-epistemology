@@ -312,6 +312,27 @@ app.post("/api/address/", async(req, res)=> {
     }
 })
 
+//function to delete address by Id
+async function deleteAddressById(addressId) {
+    try{
+        const deleteAddress = await Address.findByIdAndDelete(addressId)
+        return deleteAddress
+    }catch(error) {
+        console.log("Error deleting address", error)
+    }
+}
+
+//API route to delete address by Id
+app.delete("api/address/:addressId", async(req, res)=> {
+    try{
+        const deleteAddress = await deleteAddressById(req.params.addressId)
+        res.status(200).json({message: "Address deleted successfully"})
+    }catch(error) {
+        console.log("Error deleting address data", error)
+        throw error
+    }
+})
+
 const PORT = 7499
 app.listen(PORT, ()=>{
     console.log(`Server is running on port ${PORT}`)
