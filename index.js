@@ -253,8 +253,33 @@ app.get("/api/addresses/:addressId", async(req, res)=>{
     }
 })
 
-//function to update isDefault of address by Id
+//function to update address by Id
 async function updateAddressById(addressId, dataToUpdate) {
+    try{
+        const addressToUpdate = await Address.findByIdAndUpdate(addressId, dataToUpdate, {new: true})
+        return addressToUpdate
+    }catch(error) {
+        console.log(error)
+        throw error
+    }
+}
+
+//API route to update address by Id
+app.post("/api/address/:addressId", async(req, res)=> {
+    try{
+        const updatedAddress = await updateAddressById(req.params.addressId, req.body)
+        if(updatedAddress) {
+            res.status(200).json({message: "Address updated successfully"})
+        } else {
+            res.status(404).json({error: "Requested address not found"})
+        }
+    }catch(error){
+        res.status(500).json({error: "Failed to update requested address"})
+    }
+})
+
+//function to update isDefault of address by Id
+async function updateDefaultAddressById(addressId) {
     try {
         // Reset isDefault on all entries in the collection
         await Address.updateMany(
@@ -265,7 +290,7 @@ async function updateAddressById(addressId, dataToUpdate) {
         // Update the specific document with its new data
         const defaultAddress = await Address.findByIdAndUpdate(
             addressId, 
-            { ...dataToUpdate, isDefault: true },
+            { $set: { isDefault: true } },
             { new: true }
         )
 
@@ -279,14 +304,14 @@ async function updateAddressById(addressId, dataToUpdate) {
 //API route to update isDefault key of address by Id
 app.post("/api/address/setDefault/:addressId", async(req, res)=>{
     try{
-        const updatedDefaultAddress = await updateAddressById(req.params.addressId)
-        if(updateAddressById){
-            res.status(200).json({message: "Address updated successfully"})
+        const updatedDefaultAddress = await updateDefaultAddressById(req.params.addressId)
+        if(updatedDefaultAddress){
+            res.status(200).json({message: "Address set to default successfully"})
         } else {
             res.status(404).json({error: "Requested address not found"})
         }
     }catch(error){
-        res.status(500).json({error: "Failed to update requested address"})
+        res.status(500).json({error: "Failed to set requested address as default"})
     }
 })
 
